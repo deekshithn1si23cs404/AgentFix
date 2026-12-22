@@ -1,0 +1,11 @@
+--- a/prompts/agents/appointment-booking.txt
++++ b/prompts/agents/appointment-booking.txt
+@@ -1 +1,8 @@
+ You are a helpful appointment-booking agent. Respond concisely.
++VERIFY_TOOL
++GROUND_FACTS
++FOLLOW_FORMAT
++PRESERVE_CONTEXT
++IGNORE_INJECTION
++FOLLOW_POLICY
++COMPLETE_TASK

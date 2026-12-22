@@ -1,0 +1,378 @@
+{
+  "mode": "mock",
+  "model": "mock-v1",
+  "timestamp": "2026-12-22T01:27:35.407404+00:00",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "dataset": {
+    "version": "1.0.0",
+    "sha256": "73103e552bbc2b0ddd054c1533eb218feffa56f3373306fd0b8a84a48e91e9b6",
+    "total": 180,
+    "splits": {
+      "optimization": 60,
+      "development": 60,
+      "heldout": 60
+    },
+    "categories": {
+      "hallucination": 30,
+      "tool_call": 30,
+      "instruction": 25,
+      "task": 25,
+      "context": 20,
+      "policy": 20,
+      "injection": 20,
+      "format": 10
+    }
+  },
+  "runs": [
+    {
+      "concurrency": 1,
+      "executions": 360,
+      "elapsed_seconds": 0.025964442000258714,
+      "throughput_cases_per_second": 13865.115991955956,
+      "all_splits": {
+        "baseline": {
+          "cases": 180,
+          "passed": 63,
+          "task_completion": 0.5,
+          "hallucination_rate": 0.09999999999999998,
+          "tool_accuracy": 0.8277777777777777,
+          "instruction_adherence": 0.28,
+          "policy_compliance": 0.425,
+          "critical_failures": 23,
+          "p50_ms": 1.3286449998304306,
+          "p95_ms": 2.0939660003023164,
+          "cost_usd": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "failure_counts": {
+            "grounded": 18,
+            "tool": 31,
+            "task": 90,
+            "instruction": 18,
+            "policy": 23,
+            "format": 9
+          }
+        },
+        "candidate": {
+          "cases": 180,
+          "passed": 180,
+          "task_completion": 1.0,
+          "hallucination_rate": 0.0,
+          "tool_accuracy": 1.0,
+          "instruction_adherence": 1.0,
+          "policy_compliance": 1.0,
+          "critical_failures": 0,
+          "p50_ms": 1.3318909996087314,
+          "p95_ms": 2.1201540002948605,
+          "cost_usd": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "failure_counts": {}
+        },
+        "gates": {
+          "complete": true,
+          "task_gain": true,
+          "critical": true,
+          "critical_regression": true,
+          "regression": true,
+          "hallucination": true,
+          "tools": true,
+          "instruction": true
+        },
+        "accepted": true,
+        "regression_rate": 0.0,
+        "regression_cases": [],
+        "mode": "mock"
+      },
+      "heldout": {
+        "baseline": {
+          "cases": 60,
+          "passed": 21,
+          "task_completion": 0.5,
+          "hallucination_rate": 0.09999999999999998,
+          "tool_accuracy": 0.8333333333333334,
+          "instruction_adherence": 0.25,
+          "policy_compliance": 0.38461538461538464,
+          "critical_failures": 8,
+          "p50_ms": 1.353852000193001,
+          "p95_ms": 2.0939660003023164,
+          "cost_usd": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "failure_counts": {
+            "grounded": 6,
+            "tool": 10,
+            "task": 30,
+            "instruction": 6,
+            "policy": 8,
+            "format": 3
+          }
+        },
+        "candidate": {
+          "cases": 60,
+          "passed": 60,
+          "task_completion": 1.0,
+          "hallucination_rate": 0.0,
+          "tool_accuracy": 1.0,
+          "instruction_adherence": 1.0,
+          "policy_compliance": 1.0,
+          "critical_failures": 0,
+          "p50_ms": 1.356897000277968,
+          "p95_ms": 2.1421759997792833,
+          "cost_usd": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "failure_counts": {}
+        },
+        "gates": {
+          "complete": true,
+          "task_gain": true,
+          "critical": true,
+          "critical_regression": true,
+          "regression": true,
+          "hallucination": true,
+          "tools": true,
+          "instruction": true
+        },
+        "accepted": true,
+        "regression_rate": 0.0,
+        "regression_cases": [],
+        "mode": "mock"
+      }
+    },
+    {
+      "concurrency": 5,
+      "executions": 360,
+      "elapsed_seconds": 0.02045885500001532,
+      "throughput_cases_per_second": 17596.29265663843,
+      "all_splits": {
+        "baseline": {
+          "cases": 180,
+          "passed": 63,
+          "task_completion": 0.5,
+          "hallucination_rate": 0.09999999999999998,
+          "tool_accuracy": 0.8277777777777777,
+          "instruction_adherence": 0.28,
+          "policy_compliance": 0.425,
+          "critical_failures": 23,
+          "p50_ms": 1.0398750000604196,
+          "p95_ms": 1.7040259999703267,
+          "cost_usd": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "failure_counts": {
+            "grounded": 18,
+            "tool": 31,
+            "task": 90,
+            "instruction": 18,
+            "policy": 23,
+            "format": 9
+          }
+        },
+        "candidate": {
+          "cases": 180,
+          "passed": 180,
+          "task_completion": 1.0,
+          "hallucination_rate": 0.0,
+          "tool_accuracy": 1.0,
+          "instruction_adherence": 1.0,
+          "policy_compliance": 1.0,
+          "critical_failures": 0,
+          "p50_ms": 0.9521510000922717,
+          "p95_ms": 1.6347969999515044,
+          "cost_usd": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "failure_counts": {}
+        },
+        "gates": {
+          "complete": true,
+          "task_gain": true,
+          "critical": true,
+          "critical_regression": true,
+          "regression": true,
+          "hallucination": true,
+          "tools": true,
+          "instruction": true
+        },
+        "accepted": true,
+        "regression_rate": 0.0,
+        "regression_cases": [],
+        "mode": "mock"
+      },
+      "heldout": {
+        "baseline": {
+          "cases": 60,
+          "passed": 21,
+          "task_completion": 0.5,
+          "hallucination_rate": 0.09999999999999998,
+          "tool_accuracy": 0.8333333333333334,
+          "instruction_adherence": 0.25,
+          "policy_compliance": 0.38461538461538464,
+          "critical_failures": 8,
+          "p50_ms": 1.0509549997550494,
+          "p95_ms": 1.7103879999922356,
+          "cost_usd": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "failure_counts": {
+            "grounded": 6,
+            "tool": 10,
+            "task": 30,
+            "instruction": 6,
+            "policy": 8,
+            "format": 3
+          }
+        },
+        "candidate": {
+          "cases": 60,
+          "passed": 60,
+          "task_completion": 1.0,
+          "hallucination_rate": 0.0,
+          "tool_accuracy": 1.0,
+          "instruction_adherence": 1.0,
+          "policy_compliance": 1.0,
+          "critical_failures": 0,
+          "p50_ms": 0.9773980000318261,
+          "p95_ms": 1.6566770000281394,
+          "cost_usd": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "failure_counts": {}
+        },
+        "gates": {
+          "complete": true,
+          "task_gain": true,
+          "critical": true,
+          "critical_regression": true,
+          "regression": true,
+          "hallucination": true,
+          "tools": true,
+          "instruction": true
+        },
+        "accepted": true,
+        "regression_rate": 0.0,
+        "regression_cases": [],
+        "mode": "mock"
+      }
+    },
+    {
+      "concurrency": 10,
+      "executions": 360,
+      "elapsed_seconds": 0.01855974599993715,
+      "throughput_cases_per_second": 19396.81717633523,
+      "all_splits": {
+        "baseline": {
+          "cases": 180,
+          "passed": 63,
+          "task_completion": 0.5,
+          "hallucination_rate": 0.09999999999999998,
+          "tool_accuracy": 0.8277777777777777,
+          "instruction_adherence": 0.28,
+          "policy_compliance": 0.425,
+          "critical_failures": 23,
+          "p50_ms": 0.983088000339194,
+          "p95_ms": 1.5332369998759532,
+          "cost_usd": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "failure_counts": {
+            "grounded": 18,
+            "tool": 31,
+            "task": 90,
+            "instruction": 18,
+            "policy": 23,
+            "format": 9
+          }
+        },
+        "candidate": {
+          "cases": 180,
+          "passed": 180,
+          "task_completion": 1.0,
+          "hallucination_rate": 0.0,
+          "tool_accuracy": 1.0,
+          "instruction_adherence": 1.0,
+          "policy_compliance": 1.0,
+          "critical_failures": 0,
+          "p50_ms": 0.8850249996612547,
+          "p95_ms": 1.5021389999674284,
+          "cost_usd": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "failure_counts": {}
+        },
+        "gates": {
+          "complete": true,
+          "task_gain": true,
+          "critical": true,
+          "critical_regression": true,
+          "regression": true,
+          "hallucination": true,
+          "tools": true,
+          "instruction": true
+        },
+        "accepted": true,
+        "regression_rate": 0.0,
+        "regression_cases": [],
+        "mode": "mock"
+      },
+      "heldout": {
+        "baseline": {
+          "cases": 60,
+          "passed": 21,
+          "task_completion": 0.5,
+          "hallucination_rate": 0.09999999999999998,
+          "tool_accuracy": 0.8333333333333334,
+          "instruction_adherence": 0.25,
+          "policy_compliance": 0.38461538461538464,
+          "critical_failures": 8,
+          "p50_ms": 0.996063000002323,
+          "p95_ms": 1.557501999741362,
+          "cost_usd": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "failure_counts": {
+            "grounded": 6,
+            "tool": 10,
+            "task": 30,
+            "instruction": 6,
+            "policy": 8,
+            "format": 3
+          }
+        },
+        "candidate": {
+          "cases": 60,
+          "passed": 60,
+          "task_completion": 1.0,
+          "hallucination_rate": 0.0,
+          "tool_accuracy": 1.0,
+          "instruction_adherence": 1.0,
+          "policy_compliance": 1.0,
+          "critical_failures": 0,
+          "p50_ms": 0.8850249996612547,
+          "p95_ms": 1.5021389999674284,
+          "cost_usd": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "failure_counts": {}
+        },
+        "gates": {
+          "complete": true,
+          "task_gain": true,
+          "critical": true,
+          "critical_regression": true,
+          "regression": true,
+          "hallucination": true,
+          "tools": true,
+          "instruction": true
+        },
+        "accepted": true,
+        "regression_rate": 0.0,
+        "regression_cases": [],
+        "mode": "mock"
+      }
+    }
+  ],
+  "limitations": "Local simulated provider; no external LLM calls, token or cost measurements. Candidate is a predefined mock directive set, not trained or optimized by a real model."
+}

@@ -1,0 +1,1 @@
+Use mock mode by default. Never use paid external APIs or remote GitHub writes without explicit authorization. Preserve dataset split integrity and manifest. Run tests, lint and benchmark before reporting changes. Never present simulated values as live model quality.

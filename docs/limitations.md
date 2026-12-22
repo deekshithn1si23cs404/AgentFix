@@ -1,0 +1,5 @@
+# Remaining limitations
+
+See IMPLEMENTATION_REPORT.md for evidence and skipped tests. This is a portfolio implementation, not full production readiness. The 180 cases are programmatically constructed with 18 families; independent humans have not reviewed them. The deterministic mock is intentionally simple, and the live provider uses a compatible HTTP contract, not real verified model requests. DeepEval integration was tested on mocked judge output, not calibrated against a genuine judge. Cost reservation is best effort. Automatic remote PR publishing is disabled by default; actual remote publishing and recovery require a test repository and user authorization.
+
+Missing from the original expansive design: normalized per-entity database tables, dynamic agent registration and real transactional tools, multi-run statistical evaluation, an actual gold-label judge calibration benchmark, full OpenTelemetry export pipeline, complete queue retry/lease/resume guarantees, robust public multi-tenant security, complete dashboard filters and deployment verification. These are potential follow-up projects, not implemented claims.

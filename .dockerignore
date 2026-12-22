@@ -1,0 +1,11 @@
+.venv
+.git
+.env
+*.db
+__pycache__
+.pytest_cache
+.coverage
+.deepeval
+*.egg-info
+.mypy_cache
+.ruff_cache

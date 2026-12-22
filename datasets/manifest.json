@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "sha256": "73103e552bbc2b0ddd054c1533eb218feffa56f3373306fd0b8a84a48e91e9b6",
+  "total": 180,
+  "splits": {
+    "optimization": 60,
+    "development": 60,
+    "heldout": 60
+  },
+  "categories": {
+    "hallucination": 30,
+    "tool_call": 30,
+    "instruction": 25,
+    "task": 25,
+    "context": 20,
+    "policy": 20,
+    "injection": 20,
+    "format": 10
+  }
+}

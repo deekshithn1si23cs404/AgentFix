@@ -1,0 +1,4 @@
+minimum_gain: 0.05
+max_regression: 0.05
+max_latency_increase: 0.20
+max_cost_increase: 0.25

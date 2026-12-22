@@ -1,0 +1,78 @@
+x-app: &app
+  build: .
+  environment: &env
+    AGENTFIX_MODE: ${AGENTFIX_MODE:-mock}
+    AGENTFIX_DATABASE: postgresql+psycopg://agentfix:agentfix@db:5432/agentfix
+    AGENTFIX_QUEUE: rq
+    AGENTFIX_WORKFLOW: langgraph
+    AGENTFIX_REDIS_URL: redis://redis:6379/0
+    AGENTFIX_API_KEY: ${AGENTFIX_API_KEY:-}
+    OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+    AGENTFIX_MODEL: ${AGENTFIX_MODEL:-}
+    AGENTFIX_JUDGE_MODEL: ${AGENTFIX_JUDGE_MODEL:-}
+    AGENTFIX_OPTIMIZER_MODEL: ${AGENTFIX_OPTIMIZER_MODEL:-}
+    AGENTFIX_BUDGET_USD: ${AGENTFIX_BUDGET_USD:-0}
+    AGENTFIX_MAX_REQUESTS: ${AGENTFIX_MAX_REQUESTS:-1000}
+    AGENTFIX_INPUT_PRICE: ${AGENTFIX_INPUT_PRICE:-}
+    AGENTFIX_OUTPUT_PRICE: ${AGENTFIX_OUTPUT_PRICE:-}
+    AGENTFIX_GITHUB_REPO: ${AGENTFIX_GITHUB_REPO:-}
+    AGENTFIX_GITHUB_TOKEN: ${AGENTFIX_GITHUB_TOKEN:-}
+    AGENTFIX_GITHUB_WRITE: ${AGENTFIX_GITHUB_WRITE:-false}
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: agentfix
+      POSTGRES_USER: agentfix
+      POSTGRES_PASSWORD: agentfix
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U agentfix"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--appendonly","yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  api:
+    <<: *app
+    command: ["sh","-c","alembic upgrade head && uvicorn agentfix.main:app --host 0.0.0.0 --port 8000"]
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  worker:
+    <<: *app
+    command: ["rq","worker","--url","redis://redis:6379/0","agentfix"]
+    depends_on:
+      api:
+        condition: service_healthy
+  dashboard:
+    <<: *app
+    environment:
+      <<: *env
+      AGENTFIX_API_URL: http://api:8000
+    command: ["streamlit","run","dashboard/Home.py","--server.address=0.0.0.0","--server.port=8501"]
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  pgdata:
+  redisdata:
